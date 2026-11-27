@@ -133,3 +133,33 @@ result:    stopped done after 5 model calls, 7779 input and 461 output tokens, a
            $0.0021; visible tests 4 of 4; judge PASS, 6 of 6 at attempt 1; no lesson;
            runs/runB/trace.jsonl
 changed:   nothing
+
+## Entry 5
+artifact:  runs/vendor, the fixer session, at commit 0c2256e
+tool:      Claude Code v2.1.325, model Opus 5.5, subagent .claude/agents/fixer.md,
+           2026-11-15
+prompts:   claude --agent fixer "Make the tests pass in runs/vendor/workspace.";
+           evidence/fixer.md
+review:    read each permission prompt before answering. Approved its one edit to
+           discounts.py (code = code.upper() before the CODES lookup) after reading
+           the diff, and both of its test runs; rejected nothing. It said rule 4
+           (expiry) is still not enforced and left it, because no visible test
+           covers it
+checks:    python -m agent judge vendor: visible tests PASSED 4 of 4; judge FAILED
+           1 of 6, test_rule_4_code_is_rejected_after_its_last_day; only
+           discounts.py changed, nothing in tests/; runs/vendor/judge.txt
+evidence:  HANDOUT Part 7; evidence/fixer.md
+risk:      the expiry rule is still broken in runs/vendor/workspace; /export saved
+           the shell commands collapsed
+
+## Entry 6
+artifact:  REPORT.md
+tool:      Claude (claude.ai), model Claude Opus 5.5, 2026-11-26
+prompts:   asked it to draft Sections 2-8 from my traces, judge.txt and evidence files
+           in the repo; prompts/report-claude.md
+review:    checked every step number, token count and test result against
+           runs/runA/trace.jsonl, runs/runB/trace.jsonl, runs/vendor/judge.txt and
+           evidence/review.md; pasted the summary table and the check-mcp quote myself
+checks:    word counts within the limits
+evidence:  HANDOUT Part 8
+risk:      wording is AI-drafted; facts were checked against the traces
